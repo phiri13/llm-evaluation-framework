@@ -1,0 +1,43 @@
+{
+  "run_id": "2b23070c-a0e9-4708-8804-e040415433e0",
+  "timestamp": "2026-01-06T22:51:47.584529",
+  "model_name": "mock-deterministic",
+  "dataset_name": "basic_qa_eval",
+  "num_samples": 2,
+  "aggregate_scores": {
+    "exact_match": 0.0,
+    "f1_score": 0.0
+  },
+  "sample_results": [
+    {
+      "id": "1",
+      "input": "hello",
+      "prediction": "unknown",
+      "expected_output": "hello",
+      "scores": {
+        "exact_match": 0.0,
+        "f1_score": 0.0
+      }
+    },
+    {
+      "id": "2",
+      "input": "world",
+      "prediction": "unknown",
+      "expected_output": "earth",
+      "scores": {
+        "exact_match": 0.0,
+        "f1_score": 0.0
+      }
+    }
+  ],
+  "metadata": {
+    "model_metadata": {
+      "name": "mock-deterministic",
+      "description": "Deterministic mock LLM for evaluation testing"
+    },
+    "metrics": [
+      "exact_match",
+      "f1_score"
+    ]
+  }
+}

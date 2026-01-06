@@ -1,0 +1,14 @@
+dataset_path: data/raw/qa_sample_v1.json
+model_name: mock-deterministic
+metrics:
+  - exact_match
+  - f1_score
+output_dir: results/runs
+baseline_name: v1.0
+thresholds:
+  - metric_name: exact_match
+    min_score: 0.0
+    max_drop: 0.2
+  - metric_name: f1_score
+    min_score: 0.0
+    max_drop: 0.2
