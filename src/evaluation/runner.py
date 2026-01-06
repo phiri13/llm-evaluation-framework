@@ -2,32 +2,32 @@ from typing import List, Dict, Any
 
 from src.datasets.loader import load_dataset
 from src.models.base import BaseModel
-from src.metrics.base import Metric
+from src.metrics.base import BaseMetric
 
 
 class EvaluationRunner:
     def __init__(
         self,
         model: BaseModel,
-        metrics: List[Metric],
+        metrics: List[BaseMetric],
     ):
         self.model = model
         self.metrics = metrics
 
-    def run(self, dataset_name: str) -> Dict[str, Any]:
-        dataset = load_dataset(dataset_name)
+    def run(self, dataset_path: str) -> Dict[str, Any]:
+        dataset = load_dataset(dataset_path)
 
         results = []
         metric_totals = {metric.name: 0.0 for metric in self.metrics}
 
         for sample in dataset.samples:
-            prediction = self.model.generate(sample.prompt)
+            prediction = self.model.generate(sample.input)
 
             sample_scores = {}
             for metric in self.metrics:
-                score = metric.compute(
-                    predictions=[prediction],
-                    references=[sample.expected_output],
+                score = metric.score(
+                    prediction=prediction,
+                    reference=sample.expected_output,
                 )
                 sample_scores[metric.name] = score
                 metric_totals[metric.name] += score
@@ -35,9 +35,9 @@ class EvaluationRunner:
             results.append(
                 {
                     "id": sample.id,
-                    "prompt": sample.prompt,
+                    "input": sample.input,
                     "prediction": prediction,
-                    "reference": sample.expected_output,
+                    "expected_output": sample.expected_output,
                     "scores": sample_scores,
                 }
             )
