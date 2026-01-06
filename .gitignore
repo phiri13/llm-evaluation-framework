@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env
+.venv/
+venv/
+.env.*
+data/raw/*
+results/runs/*
+results/reports/*
+!.gitkeep
