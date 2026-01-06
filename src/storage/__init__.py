@@ -1,4 +1,3 @@
-from src.storage.result_store import ResultStore
-from src.storage.schema import EvaluationResult
+from src.storage.result_store import save_result, load_result
 
-__all__ = ["ResultStore", "EvaluationResult"]
+__all__ = ["save_result", "load_result"]

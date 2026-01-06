@@ -1,0 +1,5 @@
+dataset_path: data/raw/qa_sample_v1.json
+model_name: mock-deterministic
+metrics:
+  - exact_match
+output_dir: results/runs
