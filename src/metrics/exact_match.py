@@ -1,14 +1,21 @@
 from src.metrics.base import BaseMetric
+from src.metrics.registry import register_metric
+
 
 class ExactMatchMetric(BaseMetric):
     name = "exact_match"
-    description = "Case-insensitive exact match score"
+    description = "Case-insensitive exact string match"
 
     def score(self, prediction, reference, context=None) -> float:
         if isinstance(reference, list):
-            reference = [r.strip().lower() for r in reference]
+            refs = [str(r).strip().lower() for r in reference]
         else:
-            reference = [reference.strip().lower()]
+            refs = [str(reference).strip().lower()]
 
-        pred = prediction.strip().lower()
-        return 1.0 if pred in reference else 0.0
+        pred = str(prediction).strip().lower()
+        return 1.0 if pred in refs else 0.0
+
+
+# 🔥 CRITICAL: register at import time
+register_metric(ExactMatchMetric)
+

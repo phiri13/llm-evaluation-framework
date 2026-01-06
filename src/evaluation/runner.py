@@ -3,6 +3,7 @@ from typing import List, Dict, Any
 from src.datasets.loader import load_dataset
 from src.models.base import BaseModel
 from src.metrics.base import BaseMetric
+from src.storage.schema import EvaluationResult
 
 
 class EvaluationRunner:
@@ -14,7 +15,7 @@ class EvaluationRunner:
         self.model = model
         self.metrics = metrics
 
-    def run(self, dataset_path: str) -> Dict[str, Any]:
+    def run(self, dataset_path: str) -> EvaluationResult:
         dataset = load_dataset(dataset_path)
 
         results = []
@@ -47,10 +48,14 @@ class EvaluationRunner:
             for name, total in metric_totals.items()
         }
 
-        return {
-            "model": self.model.metadata(),
-            "dataset": dataset.name,
-            "num_samples": len(dataset.samples),
-            "aggregate_scores": aggregate_scores,
-            "results": results,
-        }
+        return EvaluationResult(
+            model_name=self.model.name,
+            dataset_name=dataset.name,
+            num_samples=len(dataset.samples),
+            aggregate_scores=aggregate_scores,
+            sample_results=results,
+            metadata={
+                "model_metadata": self.model.metadata(),
+                "metrics": [m.name for m in self.metrics],
+            },
+        )
