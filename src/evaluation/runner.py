@@ -1,5 +1,4 @@
-from typing import List, Dict, Any
-
+from typing import List
 from src.datasets.loader import load_dataset
 from src.models.base import BaseModel
 from src.metrics.base import BaseMetric
@@ -10,7 +9,7 @@ class EvaluationRunner:
     def __init__(
         self,
         model: BaseModel,
-        metrics: List[BaseMetric],
+        metrics: List[BaseMetric],  # Now expects INSTANCES
     ):
         self.model = model
         self.metrics = metrics
@@ -25,7 +24,7 @@ class EvaluationRunner:
             prediction = self.model.generate(sample.input)
 
             sample_scores = {}
-            for metric in self.metrics:
+            for metric in self.metrics:  # Already instances
                 score = metric.score(
                     prediction=prediction,
                     reference=sample.expected_output,
@@ -56,6 +55,6 @@ class EvaluationRunner:
             sample_results=results,
             metadata={
                 "model_metadata": self.model.metadata(),
-                "metrics": [m.name for m in self.metrics],
+                "metrics": [metric.name for metric in self.metrics],
             },
         )

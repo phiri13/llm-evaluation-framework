@@ -13,5 +13,3 @@ class ExactMatchMetric(BaseMetric):
 
         pred = prediction.strip().lower()
         return 1.0 if pred in reference else 0.0
-
-

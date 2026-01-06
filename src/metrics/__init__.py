@@ -1,8 +1,9 @@
 from src.metrics.registry import register_metric, get_metric, list_metrics
+from src.metrics.registry import register_metric, get_metric, list_metrics
 from src.metrics.exact_match import ExactMatchMetric
 from src.metrics.f1_score import F1ScoreMetric
 
-# Register metrics
+# Register all metrics
 register_metric("exact_match", ExactMatchMetric)
 register_metric("f1_score", F1ScoreMetric)
 

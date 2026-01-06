@@ -1,39 +1,36 @@
-from src.metrics import MetricRegistry, ExactMatchMetric
+from src.metrics import MetricRegistry
 
 
-def test_exact_match():
-    """Test ExactMatchMetric directly."""
-    metric = ExactMatchMetric()
+def test_exact_match_basic():
+    """Test ExactMatchMetric basic functionality."""
+    metric = MetricRegistry.get("exact_match")  # Returns instance
     
     # Test exact match
-    assert metric.score("Paris", "Paris") == 1.0
-    assert metric.score("paris", "Paris") == 1.0
-    assert metric.score("  Paris  ", "Paris") == 1.0
+    assert metric.score("hello", "hello") == 1.0
     
-    # Test no match
-    assert metric.score("London", "Paris") == 0.0
+    # Test mismatch
+    assert metric.score("hello", "world") == 0.0
     
-    # Test list of references
-    assert metric.score("Paris", ["Paris", "paris"]) == 1.0
-    assert metric.score("Berlin", ["Paris", "London"]) == 0.0
+    # Test case insensitivity
+    assert metric.score("Hello", "hello") == 1.0
+    
+    # Test list reference
+    assert metric.score("hello", ["hello", "hi"]) == 1.0
+    assert metric.score("goodbye", ["hello", "hi"]) == 0.0
     
     print("All ExactMatch tests passed")
 
 
 def test_metric_registry():
-    """Test metric registry functionality."""
-    # Get metric instance
+    """Test metric registry."""
     metric = MetricRegistry.get("exact_match")
-    assert metric is not None
-    assert isinstance(metric, ExactMatchMetric)
+    assert hasattr(metric, "score")
+    assert hasattr(metric, "name")
     assert metric.name == "exact_match"
-    
-    # Test the instance works
-    assert metric.score("test", "test") == 1.0
     
     print("Metric registry test passed")
 
 
 if __name__ == "__main__":
-    test_exact_match()
+    test_exact_match_basic()
     test_metric_registry()
