@@ -5,7 +5,7 @@
 
 A production-grade framework for evaluating Large Language Model (LLM) performance with support for multi-metric evaluation, baseline comparison, and automated regression detection.
 
-## 🎯 Key Features
+##  Key Features
 
 - **Multi-Metric Evaluation** - Run multiple evaluation metrics (Exact Match, F1 Score) in a single pass
 - **Baseline Management** - Save and compare against golden evaluation results
@@ -15,7 +15,7 @@ A production-grade framework for evaluating Large Language Model (LLM) performan
 - **Extensible Plugin System** - Easy addition of new models and metrics
 - **Comprehensive Testing** - Unit, integration, and end-to-end test coverage
 
-## 🚀 Quick Start
+##  Quick Start
 
 ### Installation
 
@@ -54,7 +54,7 @@ Comparing against baseline: v1.0
 All regression checks PASSED
 ```
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 llm-evaluation-framework/
@@ -78,7 +78,7 @@ llm-evaluation-framework/
     └── baselines/             # Baseline comparisons
 ```
 
-## 🔧 Configuration
+##  Configuration
 
 ### Evaluation Config (`configs/multi_metric_eval.yaml`)
 
@@ -109,7 +109,7 @@ thresholds:
     max_drop: 0.1
 ```
 
-## 📊 Usage Examples
+##  Usage Examples
 
 ### 1. Basic Evaluation
 
@@ -182,7 +182,7 @@ jobs:
             --config configs/eval_with_thresholds.yaml
 ```
 
-## 🧩 Extending the Framework
+##  Extending the Framework
 
 ### Adding a New Metric
 
@@ -226,7 +226,7 @@ class MyModel(BaseModel):
         }
 ```
 
-## 🧪 Testing
+##  Testing
 
 ```bash
 # Run all tests
@@ -239,7 +239,7 @@ python -m tests.test_regression
 python -m tests.test_regression
 ```
 
-## 📈 Results Format
+##  Results Format
 
 Evaluation results are stored as JSON:
 
@@ -271,7 +271,7 @@ Evaluation results are stored as JSON:
 }
 ```
 
-## 🎯 Architecture
+##  Architecture
 
 ### Core Components
 
@@ -290,20 +290,20 @@ Evaluation results are stored as JSON:
 - **Testability** - Comprehensive test coverage with mocked dependencies
 - **CI/CD Ready** - Exit codes and reports for automated quality gates
 
-## 🔍 Available Metrics
+##  Available Metrics
 
 | Metric | Description | Use Case |
 |--------|-------------|----------|
 | `exact_match` | Case-insensitive exact string match | QA, classification |
 | `f1_score` | Token-level F1 score | Text generation, QA |
 
-## 🤖 Available Models
+##  Available Models
 
 | Model | Type | Description |
 |-------|------|-------------|
 | `mock-deterministic` | Mock | Returns input as output (testing) |
 
-## 📝 Dataset Format
+##  Dataset Format
 
 Datasets use a standardized JSON schema:
 
@@ -325,7 +325,7 @@ Datasets use a standardized JSON schema:
 }
 ```
 
-## 🚦 Regression Detection
+##  Regression Detection
 
 The framework supports two types of regression checks:
 
@@ -344,7 +344,7 @@ thresholds = [
 ]
 ```
 
-## 🛠️ Development
+##  Development
 
 ### Setup Development Environment
 
@@ -381,17 +381,17 @@ git checkout develop
 git merge feature/my-feature
 ```
 
-## 📄 License
+##  License
 
 This project is licensed under the MIT License - see the LICENSE file for details.
 
-## 🙏 Acknowledgments
+##  Acknowledgments
 
 Built with:
 - [Pydantic](https://pydantic-docs.helpmanual.io/) - Data validation
 - [PyYAML](https://pyyaml.org/) - Configuration management
 
-## 🤝 Contributing
+##  Contributing
 
 Contributions are welcome! Please:
 
@@ -401,7 +401,7 @@ Contributions are welcome! Please:
 4. Ensure all tests pass
 5. Submit a pull request
 
-## 📧 Contact
+##  Contact
 
 Joshua Phiri - [@phiri13](https://github.com/phiri13)
 
